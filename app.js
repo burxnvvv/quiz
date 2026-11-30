@@ -408,7 +408,7 @@ window.addEventListener('beforeunload', e => { if (view === 'quiz' && S.session 
 document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'quiz' && S.session) sync(); });
 
 paintTools();
-if (!(DATA[1] && DATA[1].length) || !(DATA[2] && DATA[2].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1/questions.js, stage2/questions.js).";
+if (!(DATA[1] && DATA[1].length) || !(DATA[2] && DATA[2].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1-questions.js, stage2-questions.js).";
 else stages();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
