@@ -1,7 +1,8 @@
-/* Dinamik makroiqtisodiyot — savollar bazasi. Tahrirlash: questions.json bilan bir xil format.
-   correctAnswer — answers massividagi to'g'ri javob indeksi (manbada doim 0). */
-window.QUESTIONS = [
+/* 1-bosqich savollar bazasi. questions.json bilan bir xil. correctAnswer — answers massividagi to'g'ri javob indeksi (manbada doim 0). */
+window.QUIZ_DATA = window.QUIZ_DATA || {};
+window.QUIZ_DATA[1] = [
  {
+  "stageId": 1,
   "id": 1,
   "question": "Narxlar indeksi makroiqtisodiyotda nimani oʻlchash uchun qo'llaniladi?",
   "answers": [
@@ -13,6 +14,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 2,
   "question": "Yalpi ichki mahsulotni (YIM) hisoblashning \"Ishlab chiqarish usuli\" qanday amalga oshiriladi?",
   "answers": [
@@ -24,6 +26,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 3,
   "question": "Yalpi ichki mahsulot (YIM)ni hisoblashda qo'llaniladigan \"Daromad usuli\"ning asosiy mohiyati nimadan iborat?",
   "answers": [
@@ -35,6 +38,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 4,
   "question": "Iqtisodiyotdagi talabning ishlab chiqarish imkoniyatlaridan yuqori darajada tez oshishi qanday oqibatlarga olib keladi?",
   "answers": [
@@ -46,6 +50,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 5,
   "question": "Dinamik makroiqtisodiyot fanining asosiy xususiyati nimada?",
   "answers": [
@@ -57,6 +62,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 6,
   "question": "Qo'shilgan qiymat qanday formula bilan hisoblanadi?",
   "answers": [
@@ -68,6 +74,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 7,
   "question": "Dinamik makroiqtisodiyotning asosiy vazifalaridan biri qaysi?",
   "answers": [
@@ -79,6 +86,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 8,
   "question": "Makroiqtisodiy koʻrsatkichlarning oʻzaro bog'liqligini aks ettiruvchi qaysi ketma-ketlik to'g'ri?",
   "answers": [
@@ -90,6 +98,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 9,
   "question": "Makroiqtisodiy koʻrsatkichlar qanday asosiy vazifani bajaradi?",
   "answers": [
@@ -101,6 +110,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 10,
   "question": "Davlat budjeti holati qanday muvozanatni aks ettiradi?",
   "answers": [
@@ -112,6 +122,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 11,
   "question": "Dinamik makroiqtisodiyotning asosiy vazifalaridan biri nima?",
   "answers": [
@@ -123,6 +134,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 12,
   "question": "Taraqqiyot strategiyasi tushunchasi nimani anglatadi?",
   "answers": [
@@ -134,6 +146,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 13,
   "question": "Iqtisodiy oʻsishni baholashda nima uchun real YaIM koʻrsatkichi muhimroq hisoblanadi?",
   "answers": [
@@ -145,6 +158,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 14,
   "question": "Uy xoʻjaliklarining iste'mol qaroriga quyidagi omillardan qaysi biri toʻgʻridan-toʻgʻri taʼsir koʻrsatadi?",
   "answers": [
@@ -156,6 +170,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 15,
   "question": "Uy xoʻjaligi oʻz vaqtini mehnat va boʻsh vaqtga ajratish qarorini qabul qiladi. Mehnat taklifiga quyidagi omillardan qaysi biri taʼsir qiladi?",
   "answers": [
@@ -167,6 +182,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 16,
   "question": "Geterogen agent modellari iqtisodiyotdagi real farqlarni hisobga olishi tufayli qanday afzalliklarga ega?",
   "answers": [
@@ -178,6 +194,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 17,
   "question": "Reprezentativ uy xoʻjaligi modelida “Lₜ” parametri nimani ifodalaydi, u iste'mol qarorlari bilan qanday bogʻliq?",
   "answers": [
@@ -189,6 +206,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 18,
   "question": "Uy xoʻjaliklarining daromadi va boylikdan foydalanishi kabi qarorlarini matematik jihatdan tushuntirish, reprezentativ modelning qaysi asosiy maqsadi hisoblanadi?",
   "answers": [
@@ -200,6 +218,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 19,
   "question": "Reprezentativ uy xoʻjaligi modelining asosiy farazi nimadan iborat?",
   "answers": [
@@ -211,6 +230,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 20,
   "question": "Soddalashtirilgan byudjet tenglamasida Aₜ₊₁ nimani anglatadi?",
   "answers": [
@@ -222,6 +242,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 21,
   "question": "Iste'mol qaroriga ta'sir qiluvchi omillar qatoriga qaysi biri kirmaydi?",
   "answers": [
@@ -233,6 +254,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 22,
   "question": "Jamg'arishning asosiy sabablari qatoriga qaysi biri tegishli emas?",
   "answers": [
@@ -244,6 +266,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 23,
   "question": "Foiz stavkasining oshishi qarzdor uy xoʻjaliklariga qanday ta'sir koʻrsatadi?",
   "answers": [
@@ -255,6 +278,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 24,
   "question": "Yuqori daromadli uy xoʻjaliklarining qoʻshimcha daromaddan foydalanishi past daromadlilarnikidan qanday farq qiladi?",
   "answers": [
@@ -266,6 +290,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 25,
   "question": "Reprezentativ uy xoʻjaligi odatda o'zining qaysi funksiyasini maksimal darajaga yetkazishga harakat qiladi?",
   "answers": [
@@ -277,6 +302,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 26,
   "question": "Uy xoʻjaligining foydalilik funksiyasi uchun umumiy koʻrinishdagi ifoda qaysi javobda keltirilgan?",
   "answers": [
@@ -288,6 +314,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 27,
   "question": "Foydalilik funksiyasida keltirilgan `ẞ` belgisi nimani anglatadi?",
   "answers": [
@@ -299,6 +326,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 28,
   "question": "Byudjet cheklovi tenglamasida `At+1` nimani anglatadi va uning ahamiyati qanday?",
   "answers": [
@@ -310,6 +338,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 29,
   "question": "Jamg'arishning oddiy shakldagi formulasi qaysi javobda toʻgʻri koʻrsatilgan?",
   "answers": [
@@ -321,6 +350,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 30,
   "question": "Geterogen agentlar tushunchasi nimani anglatadi va ularning asosiy xususiyati nima?",
   "answers": [
@@ -332,6 +362,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 31,
   "question": "Iqtisodiy oʻsish davrida mehnat bozorida yuzaga keladigan asosiy oʻzgarishlar qaysilar hisoblanadi?",
   "answers": [
@@ -343,6 +374,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 32,
   "question": "Bir dona mahsulot uchun 15 000 soʻm toʻlanadi va xodim 300 dona mahsulot ishlab chiqardi. Ishbay usulda uning ish haqi qancha boʻladi?",
   "answers": [
@@ -354,6 +386,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 33,
   "question": "Korxonada 20 nafar xodimga jami 100 mln soʻm ish haqi hisoblangan boʻlsa, bir xodimga toʻgʻri keladigan oʻrtacha ish haqi qancha boʻladi?",
   "answers": [
@@ -365,6 +398,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 34,
   "question": "Davriy ishsizlikning asosiy sababi nima hisoblanadi?",
   "answers": [
@@ -376,6 +410,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 35,
   "question": "Vaqtbay ish haqi qanday formula asosida hisoblanadi?",
   "answers": [
@@ -387,6 +422,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 36,
   "question": "Ishbay ish haqi qaysi prinsip asosida hisoblanadi?",
   "answers": [
@@ -398,6 +434,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 37,
   "question": "“Ishsizlar soni” deganda kimlar tushuniladi?",
   "answers": [
@@ -409,6 +446,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 38,
   "question": "Strukturaviy ishsizlik qanday sabablar natijasida vujudga keladi?",
   "answers": [
@@ -420,6 +458,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 39,
   "question": "Tabiiy ishsizlik darajasi deganda nimani tushunasiz?",
   "answers": [
@@ -431,6 +470,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 40,
   "question": "Dastlabki Fillips egri chizig'iga ko'ra, ishsizlik darajasi va ish haqi o'sish sur'ati o'rtasida qanday bog'liqlik mavjud?",
   "answers": [
@@ -442,6 +482,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 41,
   "question": "Avtomatlashtirish ish o'rinlariga qanday ta'sir ko'rsatishi mumkin?",
   "answers": [
@@ -453,6 +494,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 42,
   "question": "Oʻrtacha ish haqi qaysi formula yordamida hisoblanadi?",
   "answers": [
@@ -464,6 +506,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 43,
   "question": "Band aholi tushunchasi nimani anglatadi?",
   "answers": [
@@ -475,6 +518,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 44,
   "question": "Strukturaviy ishsizlik qanday vaziyatda yuzaga keladi?",
   "answers": [
@@ -486,6 +530,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 45,
   "question": "Milton Fridman va Edmund Felps Fillips egri chizig'ini qanday tanqid qilishdi?",
   "answers": [
@@ -497,6 +542,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 46,
   "question": "Tabiiy ishsizlik darajasi tushunchasi nimani anglatadi?",
   "answers": [
@@ -508,6 +554,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 47,
   "question": "“Lukas kritikasi” g'oyasi iqtisodiy siyosat samaradorligini baholashda nimani hisobga olish kerakligini ta'kidlaydi?",
   "answers": [
@@ -519,6 +566,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 48,
   "question": "Robert Lukas qaysi yilda Iqtisodiyot bo'yicha Nobel mukofoti bilan taqdirlangan va asosan qaysi ishlari uchun?",
   "answers": [
@@ -530,6 +578,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 49,
   "question": "Lukas modelidagi 'Y' belgisi nimani anglatadi?",
   "answers": [
@@ -541,6 +590,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 50,
   "question": "Lukas modelidagi 'P' belgisi nimani anglatadi?",
   "answers": [
@@ -552,6 +602,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 51,
   "question": "Lukas modelidagi 'α' koeffitsiyenti nimani anglatadi va uning qiymati qanday bo'lishi kerak?",
   "answers": [
@@ -563,6 +614,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 52,
   "question": "Lukas modeliga ko'ra, agar kutilgan narx darajasi haqiqiy narx darajasiga teng bo'lsa (P=Pe), ishlab chiqarish qanday bo'ladi?",
   "answers": [
@@ -574,6 +626,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 53,
   "question": "Lukas modelida kutilmagan inflyatsiya (P>Pe) qisqa muddatda real ishlab chiqarishga qanday ta'sir ko'rsatadi?",
   "answers": [
@@ -585,6 +638,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 54,
   "question": "Lukas modeliga ko'ra, qisqa muddatda ishlab chiqarishning tabiiy darajadan og'ishi nima bilan bog'liq?",
   "answers": [
@@ -596,6 +650,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 55,
   "question": "Lukas modeliga koʻra, firmalar nima uchun umumiy narx darajasidagi oʻzgarish bilan oʻz mahsulotining nisbiy narxi oʻzgarishini darhol ajrata olmaydi?",
   "answers": [
@@ -607,6 +662,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 56,
   "question": "Lukas modeliga koʻra, kutilmagan inflyatsiya (P>Pe) va kutilgan inflyatsiya (P=Pe) real ishlab chiqarishga qanday turli ta'sir koʻrsatadi?",
   "answers": [
@@ -618,6 +674,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 57,
   "question": "Fridman-Felps va Lukas modellari orasida 'Kutishlar' mezoni boʻyicha qanday fundamental farq mavjud?",
   "answers": [
@@ -629,6 +686,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 58,
   "question": "Fridman-Felps modelida qisqa muddatli iqtisodiy siyosatning ta'siri qanday baholanadi?",
   "answers": [
@@ -640,6 +698,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 59,
   "question": "Lukasning Ratsional kutishlar nazariyasiga koʻra, iqtisodiy agentlar oʻz kutishlarini qanday shakllantirishadi?",
   "answers": [
@@ -651,6 +710,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 60,
   "question": "Lukasning eng muhim xulosalaridan biri kutilgan iqtisodiy siyosatning real ishlab chiqarishga ta'siri haqida nima deydi?",
   "answers": [
@@ -662,6 +722,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 61,
   "question": "Fridman-Felps va Lukas modellari orasida \"Asosiy g'oya\" (Main idea) bo'yicha qanday farq bor?",
   "answers": [
@@ -673,6 +734,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 62,
   "question": "Fridman-Felps va Lukas modellari orasida \"Kutishlar\" (Expectations) mexanizmi bo'yicha qanday farq mavjud?",
   "answers": [
@@ -684,6 +746,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 63,
   "question": "Mamlakat iqtisodiyotiga tashqi muhit orqali ta'sir ko'rsatuvchi omillar iqtisodiy adabiyotda qanday nomlanadi?",
   "answers": [
@@ -695,6 +758,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 64,
   "question": "Texnik taraqqiyotning iqtisodiy o'sishga ta'sirining eng muhim natijalaridan biri qaysi?",
   "answers": [
@@ -706,6 +770,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 65,
   "question": "Kobb-Duglas ishlab chiqarish funksiyasi (Y = A Kᵃ L¹⁻ᵃ) doirasida 'A' ko'rsatkichi nimani anglatadi?",
   "answers": [
@@ -717,6 +782,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 66,
   "question": "Xorijiy investitsiyalarning mamlakat iqtisodiyotiga ijobiy ta'sir mexanizmi qaysi tartibda amalga oshadi?",
   "answers": [
@@ -728,6 +794,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 67,
   "question": "Uzoq muddatli barqaror iqtisodiy o'sishni ta'minlash uchun qaysi omillar muhim ahamiyatga ega?",
   "answers": [
@@ -739,6 +806,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 68,
   "question": "Inson kapitali va texnik taraqqiyotning o'zaro bog'liqligi qanday tavsiflanadi?",
   "answers": [
@@ -750,6 +818,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 69,
   "question": "Importning mamlakat iqtisodiyotining modernizatsiyasidagi o'rni qanday baholanadi?",
   "answers": [
@@ -761,6 +830,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 70,
   "question": "Inson kapitalining rivojlanishi aholi daromadlariga qanday ta'sir ko'rsatadi?",
   "answers": [
@@ -772,6 +842,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 71,
   "question": "Mamlakat iqtisodiyotiga tashqi muhit orqali ta'sir ko'rsatuvchi omillar majmuasi qanday nomlanadi?",
   "answers": [
@@ -783,6 +854,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 72,
   "question": "Hisoblash usuliga koʻra \"Natural koʻrsatkich\" mehnat unumdorligini qanday aniqlaydi?",
   "answers": [
@@ -794,6 +866,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 73,
   "question": "Tashqi iqtisodiy omillarning mamlakat iqtisodiyotiga salbiy ta'sirlaridan biri qaysi?",
   "answers": [
@@ -805,6 +878,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 74,
   "question": "Iqtisodiy siyosatning ta'rifiga ko'ra, u davlat tomonidan qanday asosiy maqsadlarga erishish uchun amalga oshiriladigan chora-tadbirlar tizimidir?",
   "answers": [
@@ -816,6 +890,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 75,
   "question": "Soddalashtirilgan YaIM modelining (Y=C+I+G+NX) asosiy tarkibiy qismlari qanday belgilar bilan ifodalanadi?",
   "answers": [
@@ -827,6 +902,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 76,
   "question": "Soliq multiplikatori (kT) qanday formula orqali hisoblanadi, agar MPC iste'molga chegaraviy moyillikni ifodalasa?",
   "answers": [
@@ -838,6 +914,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 77,
   "question": "Fiskal siyosat davlatning qanday vositalar orqali iqtisodiyotga ta'sir ko'rsatishidir?",
   "answers": [
@@ -849,6 +926,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 78,
   "question": "Monetar siyosat markaziy bank tomonidan qanday yo'l bilan iqtisodiyotga ta'sir ko'rsatish siyosatidir?",
   "answers": [
@@ -860,6 +938,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 79,
   "question": "Monetar siyosatda foiz stavkasining pasayishi qanday jarayonlarga olib kelishi mumkin?",
   "answers": [
@@ -871,6 +950,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 80,
   "question": "IS-LM modelida IS egri chizig'i qaysi bozorlardagi muvozanatni ko'rsatadi?",
   "answers": [
@@ -882,6 +962,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 81,
   "question": "IS-LM modelida LM egri chizig'i qaysi bozorlardagi muvozanatni ko'rsatadi?",
   "answers": [
@@ -893,6 +974,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 82,
   "question": "Soddalashtirilgan Fillips egri chizig'ining formulasi qanday ko'rinishga ega?",
   "answers": [
@@ -904,6 +986,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 83,
   "question": "Milliy valyutaning qadrsizlanishi (devalvatsiya) eksport va importga qanday ta'sir qilishi mumkin?",
   "answers": [
@@ -915,6 +998,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 84,
   "question": "Yuqori inflyatsiya sharoitida markaziy bank foiz stavkasini oshirsa, qanday iqtisodiy jarayonlar yuz berishi kutiladi?",
   "answers": [
@@ -926,6 +1010,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 85,
   "question": "Soddalashtirilgan modellarning asosiy afzalliklaridan biri nima?",
   "answers": [
@@ -937,6 +1022,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 86,
   "question": "Iqtisodiy siyosatni baholash usullaridan biri bo'lgan \"Oldin va keyin\" tahlili nimani o'z ichiga oladi?",
   "answers": [
@@ -948,6 +1034,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 87,
   "question": "IS-LM modelida davlat xarajatlari (G) oshsa, IS egri chizig'ining holati qanday o'zgaradi?",
   "answers": [
@@ -959,6 +1046,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 88,
   "question": "AD-AS modelining asosiy afzalligi nima?",
   "answers": [
@@ -970,6 +1058,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 89,
   "question": "Yalpi milliy daromad (YMD) ta'rifi qanday, u qaysi daromadlarni o'z ichiga oladi?",
   "answers": [
@@ -981,6 +1070,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 90,
   "question": "Dinamik makroiqtisodiyotning asosiy vazifalaridan biri nima, u qaysi omillarni o'rganishga qaratilgan?",
   "answers": [
@@ -992,6 +1082,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 91,
   "question": "Ishsizlikning yuqori bo'lishi iqtisodiyotdagi ishlab chiqarish imkoniyatlari haqida nimani ko'rsatishi mumkin?",
   "answers": [
@@ -1003,6 +1094,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 92,
   "question": "Dinamik makroiqtisodiyot fanining asosiy yoʻnalishini toʻgʻri taʼriflang.",
   "answers": [
@@ -1014,6 +1106,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 93,
   "question": "Makroiqtisodiy ko'rsatkichlar deganda nimani tushuniladi va ular qanday tizim yordamida hisoblanadi?",
   "answers": [
@@ -1025,6 +1118,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 94,
   "question": "Ishsizlik darajasi qanday aniqlanadi va u qanday nisbatni ifodalaydi?",
   "answers": [
@@ -1036,6 +1130,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 95,
   "question": "Yalpi ichki mahsulotni (YIM) hisoblashda qo'llaniladigan asosiy uchta usulni aniqlang.",
   "answers": [
@@ -1047,6 +1142,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 96,
   "question": "Investitsiyalar iqtisodiy o'sish uchun nima uchun muhim ahamiyatga ega?",
   "answers": [
@@ -1058,6 +1154,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 97,
   "question": "Makroiqtisodiy ko'rsatkichlar deganda nima tushuniladi va ularning asosiy vazifasi qanday?",
   "answers": [
@@ -1069,6 +1166,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 98,
   "question": "Yalpi ichki mahsulot (YIM)ning toʻgʻri ta'rifi qaysi javobda keltirilgan?",
   "answers": [
@@ -1080,6 +1178,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 99,
   "question": "Narxlar indeksi makroiqtisodiyotda qanday ahamiyatga ega va u nimani o'lchaydi?",
   "answers": [
@@ -1091,6 +1190,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 100,
   "question": "Dinamik makroiqtisodiyotning asosiy vazifalaridan biri nima va u qaysi jihatni o'rganishga qaratilgan?",
   "answers": [
@@ -1102,6 +1202,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 101,
   "question": "Yalpi ichki mahsulotning (YaIM) oddiy ifodasi qaysi formulada toʻgʻri berilgan?",
   "answers": [
@@ -1113,6 +1214,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 102,
   "question": "Inflyatsiya qanday hodisa va uning iqtisodiyotga asosiy ta'siri qanday?",
   "answers": [
@@ -1124,6 +1226,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 103,
   "question": "Inflyatsiyaning dinamik makroiqtisodiyotdagi ahamiyati nimada va uning oldini olishda davlatning vazifasi qanday?",
   "answers": [
@@ -1135,6 +1238,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 104,
   "question": "Dinamik makroiqtisodiyot an'anaviy makroiqtisodiyotdan qanday asosiy jihati bilan farq qiladi?",
   "answers": [
@@ -1146,6 +1250,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 105,
   "question": "Soddalashtirilgan byudjet tenglamasi `Cᵗ + Aᵗ⁺¹ = (1+rᵗ)Aᵗ + wᵗNᵗ + Tᵗ` da `Aᵗ⁺¹` nimani anglatadi?",
   "answers": [
@@ -1157,6 +1262,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 106,
   "question": "Quyidagilardan qaysi biri uy xoʻjaligining iste'mol qaroriga bevosita ta'sir etuvchi omil HISOBLANMAYDI?",
   "answers": [
@@ -1168,6 +1274,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 107,
   "question": "Uy xoʻjaligining jamgʻarma faoliyatini amalga oshirishidagi asosiy motivlardan biri nima?",
   "answers": [
@@ -1179,6 +1286,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 108,
   "question": "Zamonaviy makroiqtisodiyotda geterogen agentlar qanday ta'riflanadi?",
   "answers": [
@@ -1190,6 +1298,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 109,
   "question": "Geterogen agent modellari reprezentativ agent modellariga nisbatan makroiqtisodiy tahlilda qanday muhim afzallikni taqdim etadi?",
   "answers": [
@@ -1201,6 +1310,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 110,
   "question": "Daromadlar tengsizligi yuqori boʻlgan iqtisodiyotda faqat \"oʻrtacha daromad\" ga tayanib tahlil qilish nima sababdan notoʻgʻri boʻlishi mumkin?",
   "answers": [
@@ -1212,6 +1322,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 111,
   "question": "Soliq imtiyozlari yoki transfertlar orqali qoʻshimcha mablagʻga ega boʻlgan past daromadli uy xoʻjaliklari odatda bu mablagʻlarni qanday sarflaydi?",
   "answers": [
@@ -1223,6 +1334,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 112,
   "question": "Soddalashtirilgan byudjet tenglamasi Cₜ+Aₜ₊₁=(1+rₜ)Aₜ+wₜNₜ+Tₜ da Aₜ₊₁ nimani ifodalaydi?",
   "answers": [
@@ -1234,6 +1346,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 113,
   "question": "Jamg'arishning iqtisodiyotga ikki xil ta'siri qanday namoyon boʻladi?",
   "answers": [
@@ -1245,6 +1358,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 114,
   "question": "Past daromadli uy xoʻjaliklariga yo'naltirilgan transfertlar yalpi talabga qanday ta'sir koʻrsatishi mumkin?",
   "answers": [
@@ -1256,6 +1370,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 115,
   "question": "Zamonaviy makroiqtisodiyotda faqat o'rtacha koʻrsatkichlarni emas, balki nimani tahlil qilish tobora muhim ahamiyat kasb etmoqda?",
   "answers": [
@@ -1267,6 +1382,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 116,
   "question": "Reprezentativ uy xoʻjaligining makroiqtisodiy modelidagi asosiy maqsadi nimadan iborat?",
   "answers": [
@@ -1278,6 +1394,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 117,
   "question": "Reprezentativ uy xoʻjaligi modelida uy xoʻjaligining asosiy iqtisodiy qarorlariga qaysilar kiradi?",
   "answers": [
@@ -1289,6 +1406,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 118,
   "question": "max E₀∑ᵗ=⁰^∞ βᵗU(Ct,Lt) formulasida β (beta) qanday iqtisodiy tushunchani anglatadi?",
   "answers": [
@@ -1300,6 +1418,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 119,
   "question": "Geterogen agent modellarining reprezentativ agent modeliga nisbatan asosiy afzalligi nimada?",
   "answers": [
@@ -1311,6 +1430,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 120,
   "question": "Iqtisodiy o'sish davrida mehnat bozorida qanday asosiy o'zgarishlar kuzatiladi?",
   "answers": [
@@ -1322,6 +1442,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 121,
   "question": "Ish haqi darajasi mehnat bozorida qanday mexanizm orqali shakllanadi?",
   "answers": [
@@ -1333,6 +1454,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 122,
   "question": "Iqtisodiy yuksalish davrida ish haqi dinamikasida qanday tendensiya kuzatiladi?",
   "answers": [
@@ -1344,6 +1466,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 123,
   "question": "O'rtacha ish haqi formulasini aniqlang.",
   "answers": [
@@ -1355,6 +1478,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 124,
   "question": "Ishsizlik darajasi qanday formula yordamida hisoblanadi?",
   "answers": [
@@ -1366,6 +1490,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 125,
   "question": "Strukturaviy ishsizlikning yuzaga kelishiga qaysi omil sabab bo'lishi mumkin?",
   "answers": [
@@ -1377,6 +1502,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 126,
   "question": "Iqtisodiy o'sish bosqichida mehnat bozoridagi ketma-ketlik qanday rivojlanadi?",
   "answers": [
@@ -1388,6 +1514,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 127,
   "question": "Iqtisodiy tebranishlar davrida korxonalar mahsulotga boʻlgan talab ortganda, mehnat bozorida qanday oʻzgarishlar kuzatiladi?",
   "answers": [
@@ -1399,6 +1526,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 128,
   "question": "Mehnatga boʻlgan talab, asosan, qaysi koʻrsatkichlarga bevosita bog'liq boʻladi va qanday oʻzgarishga uchraydi?",
   "answers": [
@@ -1410,6 +1538,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 129,
   "question": "Mehnat taklifi shakllanishiga ta'sir etuvchi asosiy omillarni to'g'ri sanab oʻting.",
   "answers": [
@@ -1421,6 +1550,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 130,
   "question": "Erkin raqobat sharoitida ishchi kuchiga bo'lgan talab qaysi ikki asosiy ko'rsatkich ta'sirida shakllanadi?",
   "answers": [
@@ -1432,6 +1562,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 131,
   "question": "Ishbay ish haqi qanday hisoblanadi va uning asosiy tamoyili nima?",
   "answers": [
@@ -1443,6 +1574,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 132,
   "question": "Bandlik tushunchasi mehnat bozorida qanday holatni ifodalaydi va u qanday xususiyatga ega?",
   "answers": [
@@ -1454,6 +1586,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 133,
   "question": "Ishsizlik tushunchasi qanday aholi holatini anglatadi va uning asosiy belgilari qanday?",
   "answers": [
@@ -1465,6 +1598,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 134,
   "question": "Inflyatsiya daromadlarni qayta taqsimlashga qanday ta'sir ko'rsatishi mumkinligi aniqlang.",
   "answers": [
@@ -1476,6 +1610,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 135,
   "question": "Avtomatlashtirishning ish oʻrinlariga ta'siri qanday boʻlishi mumkinligi haqidagi toʻgʻri fikrni aniqlang.",
   "answers": [
@@ -1487,6 +1622,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 136,
   "question": "Lukasning nomukammal axborot modeli nimani tushuntirishga qaratilgan edi?",
   "answers": [
@@ -1498,6 +1634,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 137,
   "question": "Robert Lukas iqtisodiyot fanining rivojiga qoʻshgan ulkan hissasi uchun qachon Iqtisodiyot boʻyicha Nobel mukofoti bilan taqdirlangan?",
   "answers": [
@@ -1509,6 +1646,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 138,
   "question": "Lukasning iqtisodiy oʻsish nazariyasi sohasidagi tadqiqotlari qaysi asosiy omillarga taʼsir koʻrsatgan?",
   "answers": [
@@ -1520,6 +1658,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 139,
   "question": "Robert Lukasning “On the Mechanics of Economic Development” (1988) asari asosan nimani tahlil qilishga bagʻishlangan?",
   "answers": [
@@ -1531,6 +1670,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 140,
   "question": "Lukas modelining soddalashtirilgan tenglamasi Y = Y* + α(P - Pe) formulasida “Y” nimani anglatadi?",
   "answers": [
@@ -1542,6 +1682,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 141,
   "question": "Lukas modelining soddalashtirilgan tenglamasi Y = Y* + α(P - Pe) formulasida “P” nimani anglatadi?",
   "answers": [
@@ -1553,6 +1694,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 142,
   "question": "Lukas modelining soddalashtirilgan tenglamasi Y = Y* + α(P - Pe) formulasida “α” (alfa) nimani anglatadi?",
   "answers": [
@@ -1564,6 +1706,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 143,
   "question": "Robert Lukasning makroiqtisodiyot fanining rivojlanishiga qo'shgan eng muhim hissalari qaysilaridan iborat?",
   "answers": [
@@ -1575,6 +1718,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 144,
   "question": "\"Lukas kritikasi\" deganda nimani tushunasiz, bu g'oya iqtisodiy siyosatga qanday ta'sir ko'rsatadi?",
   "answers": [
@@ -1586,6 +1730,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 145,
   "question": "Robert Lukasning iqtisodiy o'sish nazariyasi sohasidagi tadqiqotlari qaysi omillarga ta'sir ko'rsatgan?",
   "answers": [
@@ -1597,6 +1742,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 146,
   "question": "Robert Lukas qachon va qaysi hissalari uchun Iqtisodiyot bo'yicha Nobel mukofoti bilan taqdirlangan?",
   "answers": [
@@ -1608,6 +1754,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 147,
   "question": "Lukas modeliga ko'ra, agar haqiqiy narxlar darajasi (P) kutilayotgan narxlar darajasidan (Pe) yuqori bo'lsa (P>Pe), qisqa muddatli ishlab chiqarishga qanday ta'sir ko'rsatiladi?",
   "answers": [
@@ -1619,6 +1766,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 148,
   "question": "Lukas va Fridman-Felps modellarini taqqoslaganda, kutishlar mexanizmi bo'yicha asosiy farq nimadan iborat?",
   "answers": [
@@ -1630,6 +1778,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 149,
   "question": "Robert Lukas ta'kidlagan \"Lukas kritikasi\" g'oyasi nimani anglatadi?",
   "answers": [
@@ -1641,6 +1790,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 150,
   "question": "Lukasning makroiqtisodiy modellashtirishga qo'shgan hissasi nimada aks etadi?",
   "answers": [
@@ -1652,6 +1802,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 151,
   "question": "Robert Lukasning asosiy ilmiy merosining qisqa xulosasi nima bilan bog'liq?",
   "answers": [
@@ -1663,6 +1814,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 152,
   "question": "Axborot muammosining markaziy o'rin tutishi jihatidan Lukas va Fridman-Felps modellari orasidagi farq nimada?",
   "answers": [
@@ -1674,6 +1826,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 153,
   "question": "Xorijiy investitsiyalar mamlakatga kapitaldan tashqari yana qanday imkoniyatlar olib kelishi mumkin?",
   "answers": [
@@ -1685,6 +1838,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 154,
   "question": "Quyidagilardan qaysi biri inson kapitalining asosiy tarkibiy qismlaridan biri hisoblanmaydi?",
   "answers": [
@@ -1696,6 +1850,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 155,
   "question": "Quyidagilardan qaysi biri texnik taraqqiyotning namoyon boʻlish usullaridan biri emas?",
   "answers": [
@@ -1707,6 +1862,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 156,
   "question": "Kobb-Duglas ishlab chiqarish funksiyasi (Y=AKᵃL¹⁻ᵃ)da 'A' harfi nimani ifodalaydi?",
   "answers": [
@@ -1718,6 +1874,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 157,
   "question": "Mehnat unumdorligini hisoblashning natural koʻrsatkichi formulasi qanday?",
   "answers": [
@@ -1729,6 +1886,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 158,
   "question": "Inson kapitali va texnik taraqqiyotning oʻzaro bogʻliqligi taʼlim orqali qanday ifodalanadi?",
   "answers": [
@@ -1740,6 +1898,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 159,
   "question": "Quyidagilardan qaysi biri tashqi iqtisodiy omillarning salbiy taʼsirlari qatoriga kiritilgan?",
   "answers": [
@@ -1751,6 +1910,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 160,
   "question": "Davlat xarajatlari (G) oshirilganda soddalashtirilgan model boʻyicha yalpi talab (AD) va YaIM (Y) qanday oʻzgarishi kutiladi?",
   "answers": [
@@ -1762,6 +1922,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 161,
   "question": "Soddalashtirilgan modelda soliq multiplikatori (kT) qaysi formula orqali hisoblanadi?",
   "answers": [
@@ -1773,6 +1934,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 162,
   "question": "IS-LM modeli iqtisodiy siyosatni tahlil qilishda qanday bozordagi muvozanatlarni koʻrsatadi?",
   "answers": [
@@ -1784,6 +1946,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 163,
   "question": "Iqtisodiy pasayish (YaIM↓, ishsizlik↑) davrida davlat investitsiyalarini oshirish (G↑) qanday natijalarga olib kelishi mumkin?",
   "answers": [
@@ -1795,6 +1958,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 164,
   "question": "Davlat xarajatlari (G) oshirilganda, soddalashtirilgan modelga ko'ra iqtisodiyotda qanday o'zgarishlar ketma-ketligi yuz beradi?",
   "answers": [
@@ -1806,6 +1970,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 165,
   "question": "Soddalashtirilgan soliq multiplikatori (kT) qaysi formula bo'yicha hisoblanadi?",
   "answers": [
@@ -1817,6 +1982,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 166,
   "question": "AD-AS modelida AD va AS qanday iqtisodiy ko'rsatkichlarni ifodalaydi?",
   "answers": [
@@ -1828,6 +1994,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 167,
   "question": "Davlat xarajatlari va soliqlar orqali yalpi talabga ta'sir qiluvchi siyosat turi qanday nomlanadi?",
   "answers": [
@@ -1839,6 +2006,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 168,
   "question": "Soddalashtirilgan soliq siyosati modelida soliqlarning kamayishi iqtisodiyotga qanday ta'sir ko'rsatadi?",
   "answers": [
@@ -1850,6 +2018,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 169,
   "question": "Soddalashtirilgan soliq multiplikatorining (kT) formulasi qaysi javobda to'g'ri keltirilgan?",
   "answers": [
@@ -1861,6 +2030,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 170,
   "question": "Iqtisodiyotda talab haddan tashqari tez o'sayotganida markaziy bankning foiz stavkasini oshirishi qanday natijalarga olib keladi?",
   "answers": [
@@ -1872,6 +2042,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 171,
   "question": "IS-LM modelida IS egri chizig'i iqtisodiyotdagi qaysi bozorning muvozanatini aks ettiradi?",
   "answers": [
@@ -1883,6 +2054,7 @@ window.QUESTIONS = [
   "correctAnswer": 0
  },
  {
+  "stageId": 1,
   "id": 172,
   "question": "Soddalashtirilgan modellarning makroiqtisodiy siyosatni tahlil qilishdagi asosiy cheklovlaridan biri nimadan iborat?",
   "answers": [

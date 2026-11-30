@@ -1,21 +1,35 @@
 (() => {
 'use strict';
-const QS = window.QUESTIONS || [];
-const BY = new Map(QS.map(q => [q.id, q]));
+const DATA = window.QUIZ_DATA || {};
+const STAGE_INFO = { 1: { name: 'Dinamik makroiqtisodiyot' }, 2: { name: 'Soliq va soliqqa tortish' } };
+let stage = 1, QS = [], BY = new Map();
 const LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- storage ---------- */
+/* ---------- storage (alohida kalit har bir bosqich uchun) ---------- */
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const KEY = 'dmq-state-v1';
-let S = Object.assign({ stats: {}, wrong: [], session: null }, store.get(KEY, {}));
-S.stats = Object.assign({ done: 0, best: 0, right: 0, wrong: 0 }, S.stats);
-if (!Array.isArray(S.wrong)) S.wrong = [];
-if (S.session && (!Array.isArray(S.session.ids) || !S.session.ids.every(id => BY.has(id)))) S.session = null;
-const save = () => store.set(KEY, S);
+const KEYS = { 1: 'quiz_stage1_progress', 2: 'quiz_stage2_progress' };
+const LEGACY = 'dmq-state-v1'; // eski (faqat 1-bosqich) kalit: bir marta ko'chiriladi, o'chirilmaydi
+function loadStage(n) {
+  const ids = new Set((DATA[n] || []).map(q => q.id));
+  let raw = store.get(KEYS[n], null), migrated = false;
+  if (raw == null && n === 1) { raw = store.get(LEGACY, null); migrated = raw != null; }
+  const st = Object.assign({ stats: {}, wrong: [], session: null }, raw || {});
+  st.stats = Object.assign({ done: 0, best: 0, right: 0, wrong: 0 }, st.stats);
+  if (!Array.isArray(st.wrong)) st.wrong = [];
+  st.wrong = st.wrong.filter(id => ids.has(id));
+  if (st.session && (!Array.isArray(st.session.ids) || !st.session.ids.every(id => ids.has(id)) || (st.session.stage && st.session.stage !== n))) st.session = null;
+  if (migrated) store.set(KEYS[n], st);
+  return st;
+}
+const ST = { 1: loadStage(1), 2: loadStage(2) };
+let S = ST[1];
+const save = () => store.set(KEYS[stage], S);
+function pickStage(n) { stage = n; S = ST[n]; QS = DATA[n] || []; BY = new Map(QS.map(q => [q.id, q])); }
+pickStage(1);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -139,7 +153,7 @@ $('#btnSound').addEventListener('click', () => {
   soundOn = !soundOn; store.set('dmq-sound', soundOn); paintTools();
   if (soundOn) play('tap');
 });
-$('#brand').addEventListener('click', e => { e.preventDefault(); if (view === 'quiz') exitQuiz(); else home(); });
+$('#brand').addEventListener('click', e => { e.preventDefault(); if (view === 'quiz') exitQuiz('stages'); else stages(); });
 
 /* ---------- view plumbing ---------- */
 let view = 'home', timer = null;
@@ -155,10 +169,28 @@ const answeredCount = s => s.ids.filter(id => s.ans[id] !== undefined).length;
 
 /* ---------- home ---------- */
 let examN = 20;
+function stages() {
+  const root = h('div');
+  root.append(h('h1', {}, 'Bosqichni tanlang'), h('p', { class: 'sub' }, "Har bir bosqichning savollari, statistikasi va jarayoni alohida saqlanadi."));
+  const grid = h('div', { class: 'stages' });
+  [1, 2].forEach(n => {
+    const st = ST[n], d = DATA[n] || [];
+    grid.append(h('div', { class: `card stage st${n}`, role: 'button', tabindex: '0', onclick: () => openStage(n), onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) openStage(n); } },
+      h('div', { class: 'badge' }, n), h('small', { class: 'stn' }, `${n}-bosqich`), h('strong', {}, STAGE_INFO[n].name),
+      h('span', { class: 'd' }, `${d.length} ta savol`),
+      st.stats.done > 0 ? h('span', { class: 'd' }, `Tugallangan testlar: ${st.stats.done} · Eng yaxshi natija: ${fmtPct(st.stats.best)}%`) : h('span', { class: 'd mut' }, 'Hali test topshirilmagan'),
+      st.session ? h('span', { class: 'd pend' }, 'Tugallanmagan test bor') : null,
+      h('button', { class: 'btn pri', type: 'button', onclick: e => { e.stopPropagation(); openStage(n); } }, 'Boshlash', ico('right'))));
+  });
+  root.append(grid);
+  show(root, 'stages');
+}
+function openStage(n) { ac(); play('tap'); pickStage(n); home(); }
 function home() {
   const st = S.stats, tot = st.right + st.wrong, s = S.session;
-  const root = h('div');
-  root.append(h('h1', {}, 'Dinamik makroiqtisodiyot'), h('p', { class: 'sub' }, `Test bazasi: ${QS.length} ta savol. Rejimni tanlang.`));
+  const root = h('div', { class: `st${stage}` });
+  root.append(h('button', { class: 'btn ghost back', onclick: stages }, ico('left'), 'Bosqichlar'),
+    h('div', { class: 'stn' }, `${stage}-bosqich`), h('h1', {}, STAGE_INFO[stage].name), h('p', { class: 'sub' }, `Test bazasi: ${QS.length} ta savol. Rejimni tanlang.`));
   if (s) {
     const n = answeredCount(s);
     root.append(h('div', { class: 'card banner' },
@@ -186,7 +218,7 @@ function home() {
     mode('exam', 'clock', 'Imtihon', "Javoblar oxirigacha ko'rsatilmaydi. Yakunda ball va xatolar tahlili. Savollar soni:", chips),
     mode('mistakes', 'redo', 'Xatolar ustida ishlash', S.wrong.length ? `Xato qilingan savollar: ${S.wrong.length}. To'g'ri javobdan so'ng ro'yxatdan o'chadi.` : "Hozircha xatolar yo'q.")));
   root.append(h('div', { class: 'foot' }, h('button', { class: 'btn ghost', onclick: async () => {
-    if (await confirmBox("Statistikani tozalash", "Barcha statistika va xatolar ro'yxati o'chiriladi. Bu amalni qaytarib bo'lmaydi.", "Tozalash", true)) {
+    if (await confirmBox(`Statistikani tozalash (${stage}-bosqich)`, `Faqat ${stage}-bosqichning statistikasi va xatolar ro'yxati o'chiriladi. Boshqa bosqichga tegilmaydi. Bu amalni qaytarib bo'lmaydi.`, "Tozalash", true)) {
       S.stats = { done: 0, best: 0, right: 0, wrong: 0 }; S.wrong = []; save(); toast('Statistika tozalandi'); home();
     } } }, ico('trash'), ' Statistikani tozalash')));
   show(root, 'home');
@@ -206,7 +238,7 @@ async function begin(mode, n) {
   else ids = shuffle(S.wrong.filter(id => BY.has(id)));
   const opts = {};
   ids.forEach(id => { opts[id] = shuffle(BY.get(id).answers.map((_, i) => i)); }); // opts[id][pos] = original answer index
-  S.session = { mode, n, ids, opts, ans: {}, i: 0, el: 0, t0: Date.now() };
+  S.session = { stage, mode, n, ids, opts, ans: {}, i: 0, el: 0, t0: Date.now() };
   save(); quiz();
 }
 const correctPos = (s, id) => s.opts[id].indexOf(BY.get(id).correctAnswer);
@@ -239,13 +271,13 @@ function quiz(fresh) {
   const id = s.ids[s.i], q = BY.get(id), o = s.opts[id], exam = s.mode === 'exam';
   const chosen = s.ans[id], answered = chosen !== undefined, locked = !exam && answered, cp = correctPos(s, id);
   const n = s.ids.length, last = s.i === n - 1;
-  const root = h('div');
+  const root = h('div', { class: `st${stage}` });
 
   const timeEl = h('b', {}, fmtTime(elapsed(s)));
   root.append(h('div', { class: 'qtop' },
-    h('button', { class: 'icon-btn', 'aria-label': 'Chiqish', onclick: exitQuiz }, ico('home')),
+    h('button', { class: 'icon-btn', 'aria-label': 'Bosqichlarga qaytish', title: 'Bosqichlarga qaytish', onclick: () => exitQuiz('stages') }, ico('home')),
     h('div', { class: 'meta' },
-      h('div', { class: 'lbl' }, h('span', {}, modeName(s.mode), ' · ', h('b', {}, `${s.i + 1}/${n}`)), h('span', {}, ico('clock'), ' ', timeEl)),
+      h('div', { class: 'lbl' }, h('span', {}, h('b', { class: 'stn' }, `${stage}-bosqich`), ' · ', `Savol `, h('b', {}, `${s.i + 1}/${n}`)), h('span', {}, ico('clock'), ' ', timeEl)),
       h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': answeredCount(s) }, h('i', { style: `width:${answeredCount(s) / n * 100}%` }))),
     h('button', { class: 'icon-btn', 'aria-label': 'Testni yakunlash', title: 'Testni yakunlash', onclick: finishAsk }, ico('flag'))));
 
@@ -263,7 +295,7 @@ function quiz(fresh) {
       h('span', { class: 'l' }, LABELS[pos]), h('span', { class: 't' }, q.answers[orig]), h('span', { class: 's' }, st ? ico(st) : null)));
   });
   const card = h('div', { class: 'card qcard' + (fresh ? '' : ' enter') },
-    h('div', { class: 'qnum' }, `Savol ${s.i + 1}`), h('p', { class: 'qtext' }, q.question), list);
+    h('div', { class: 'qnum' }, `${modeName(s.mode)} · Savol ${s.i + 1}`), h('p', { class: 'qtext' }, q.question), list);
   if (locked) {
     const ok = chosen === cp;
     card.append(h('div', { class: 'fb ' + (ok ? 'ok' : 'no'), role: 'status' },
@@ -297,8 +329,8 @@ function palette() {
       h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => close(null) }, 'Yopish')));
   }).then(i => { if (typeof i === 'number') { s.i = i; sync(); quiz(); } });
 }
-async function exitQuiz() {
-  if (await confirmBox('Testdan chiqish', "Jarayon saqlanadi — keyinroq bosh sahifadan davom ettirishingiz mumkin.", 'Chiqish')) { sync(); home(); }
+async function exitQuiz(dest) {
+  if (await confirmBox('Testdan chiqish', `Jarayon saqlanadi — keyinroq ${stage}-bosqichdan davom ettirishingiz mumkin.`, 'Chiqish')) { sync(); dest === 'stages' ? stages() : home(); }
 }
 async function finishAsk() {
   const s = S.session; if (!s) return;
@@ -335,12 +367,13 @@ function results(r) {
   ring.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="80"/><circle class="fg" cx="100" cy="100" r="80" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="v">0%</div>`;
   const verdict = r.total === 0 ? '' : r.pct >= 86 ? "A'lo natija!" : r.pct >= 71 ? 'Yaxshi!' : r.pct >= 56 ? 'Qoniqarli' : 'Yana mashq qiling';
   const stat = (l, v, c) => h('div', { class: 'card stat' }, h('small', {}, l), h('b', { class: c || '' }, v));
-  const root = h('div', { class: 'res' }, h('h1', {}, 'Natija'), h('p', { class: 'sub' }, `${modeName(r.mode)} · ${verdict}`), ring,
+  const root = h('div', { class: `res st${stage}` }, h('h1', {}, 'Natija'), h('p', { class: 'sub' }, `${stage}-bosqich · ${modeName(r.mode)} · ${verdict}`), ring,
     h('div', { class: 'rgrid' }, stat("To'g'ri", r.right, 'g'), stat("Noto'g'ri", r.wrong, 'r'), stat('Jami savollar', r.total), stat('Vaqt', fmtTime(r.time))));
   const acts = h('div', { class: 'foot' },
     h('button', { class: 'btn pri', onclick: () => begin(r.mode, r.n) }, ico('redo'), 'Qayta boshlash'),
     S.wrong.length && r.mode !== 'mistakes' ? h('button', { class: 'btn', onclick: () => begin('mistakes') }, 'Xatolar ustida ishlash') : null,
-    h('button', { class: 'btn', onclick: home }, ico('home'), 'Bosh sahifa'));
+    h('button', { class: 'btn', onclick: home }, ico('home'), 'Rejimlar'),
+    h('button', { class: 'btn', onclick: stages }, ico('grid'), 'Bosqichlar'));
   root.append(acts);
   const bad = r.items.filter(x => !x.ok);
   if (bad.length) {
@@ -371,11 +404,11 @@ document.addEventListener('keydown', e => {
   else if (k === 'arrowright' || (k === 'enter' && document.activeElement === document.body)) { const b = document.querySelector('.nav .btn.pri'); if (b && !b.disabled) b.click(); }
   else if (k === 'arrowleft') go(-1);
 });
-window.addEventListener('beforeunload', e => { if (S.session && answeredCount(S.session) > 0) { sync(); e.preventDefault(); e.returnValue = ''; } });
-document.addEventListener('visibilitychange', () => { if (document.hidden && S.session) sync(); });
+window.addEventListener('beforeunload', e => { if (view === 'quiz' && S.session && answeredCount(S.session) > 0) { sync(); e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'quiz' && S.session) sync(); });
 
 paintTools();
-if (!QS.length) app.textContent = "Savollar bazasi yuklanmadi (questions.js).";
-else home();
+if (!(DATA[1] && DATA[1].length) || !(DATA[2] && DATA[2].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1/questions.js, stage2/questions.js).";
+else stages();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

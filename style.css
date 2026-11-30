@@ -43,6 +43,20 @@ h1{font-size:28px;line-height:1.2;margin:8px 0 4px}h2{font-size:18px;margin:28px
 .btn.ghost{background:none;border-color:transparent;color:var(--mut)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+/* stages */
+.st1{--st:#4f5eea}.st2{--st:#0f766e}
+[data-theme=dark] .st1{--st:#8c97ff}[data-theme=dark] .st2{--st:#2dd4bf}
+.stages{display:grid;gap:14px}
+@media(min-width:620px){.stages{grid-template-columns:1fr 1fr}}
+.stage{display:flex;flex-direction:column;gap:6px;cursor:pointer;border-top:5px solid var(--st);transition:transform .18s,box-shadow .18s}
+.stage:hover{transform:translateY(-2px)}
+.stage strong{font-size:19px}.stage .d{color:var(--mut);font-size:14px}.stage .mut{opacity:.8}
+.stage .pend{color:var(--st);font-weight:600}
+.stage .btn{margin-top:10px;background:var(--st);border-color:var(--st);color:var(--acx)}
+.badge{width:46px;height:46px;border-radius:14px;background:var(--st);color:var(--acx);display:grid;place-items:center;font:700 24px Georgia,serif;margin-bottom:4px}
+.stn{color:var(--st);font-weight:700;font-size:14px}
+.back{padding:6px 10px;margin:-6px 0 4px -10px}
+.st1 .qnum,.st2 .qnum{color:var(--st)}
 /* quiz */
 .qtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .qtop .meta{flex:1;min-width:0}
