@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const DATA = window.QUIZ_DATA || {};
-const STAGE_INFO = { 1: { name: 'Dinamik makroiqtisodiyot' }, 2: { name: 'Soliq va soliqqa tortish' } };
+const STAGE_INFO = { 1: { name: 'Dinamik makroiqtisodiyot' }, 2: { name: 'Soliq va soliqqa tortish' }, 3: { name: 'Tadbirkorlik asoslari' } };
 let stage = 1, QS = [], BY = new Map();
 const LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,7 +11,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const KEYS = { 1: 'quiz_stage1_progress', 2: 'quiz_stage2_progress' };
+const STAGE_IDS = [1, 2, 3];
+const KEYS = { 1: 'quiz_stage1_progress', 2: 'quiz_stage2_progress', 3: 'quiz_stage3_progress' };
 const LEGACY = 'dmq-state-v1'; // eski (faqat 1-bosqich) kalit: bir marta ko'chiriladi, o'chirilmaydi
 function loadStage(n) {
   const ids = new Set((DATA[n] || []).map(q => q.id));
@@ -25,7 +26,8 @@ function loadStage(n) {
   if (migrated) store.set(KEYS[n], st);
   return st;
 }
-const ST = { 1: loadStage(1), 2: loadStage(2) };
+const ST = {};
+STAGE_IDS.forEach(n => { ST[n] = loadStage(n); });
 let S = ST[1];
 const save = () => store.set(KEYS[stage], S);
 function pickStage(n) { stage = n; S = ST[n]; QS = DATA[n] || []; BY = new Map(QS.map(q => [q.id, q])); }
@@ -173,7 +175,7 @@ function stages() {
   const root = h('div');
   root.append(h('h1', {}, 'Bosqichni tanlang'), h('p', { class: 'sub' }, "Har bir bosqichning savollari, statistikasi va jarayoni alohida saqlanadi."));
   const grid = h('div', { class: 'stages' });
-  [1, 2].forEach(n => {
+  STAGE_IDS.forEach(n => {
     const st = ST[n], d = DATA[n] || [];
     grid.append(h('div', { class: `card stage st${n}`, role: 'button', tabindex: '0', onclick: () => openStage(n), onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) openStage(n); } },
       h('div', { class: 'badge' }, n), h('small', { class: 'stn' }, `${n}-bosqich`), h('strong', {}, STAGE_INFO[n].name),
@@ -408,7 +410,7 @@ window.addEventListener('beforeunload', e => { if (view === 'quiz' && S.session 
 document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'quiz' && S.session) sync(); });
 
 paintTools();
-if (!(DATA[1] && DATA[1].length) || !(DATA[2] && DATA[2].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1-questions.js, stage2-questions.js).";
+if (!STAGE_IDS.every(n => DATA[n] && DATA[n].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1-questions.js, stage2-questions.js, stage3-questions.js).";
 else stages();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
