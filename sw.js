@@ -1,5 +1,5 @@
-const C='dmq-v4';
-const A=['./','index.html','style.css','app.js','stage1-questions.js','stage2-questions.js','stage3-questions.js','manifest.webmanifest','icon.svg'];
+const C='dmq-v5';
+const A=['./','index.html','style.css','app.js','stage1-questions.js','stage2-questions.js','stage3-questions.js','stage4-questions.js','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

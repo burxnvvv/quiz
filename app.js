@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const DATA = window.QUIZ_DATA || {};
-const STAGE_INFO = { 1: { name: 'Dinamik makroiqtisodiyot' }, 2: { name: 'Soliq va soliqqa tortish' }, 3: { name: 'Tadbirkorlik asoslari' } };
+const STAGE_INFO = { 1: { name: 'Dinamik makroiqtisodiyot' }, 2: { name: 'Soliq va soliqqa tortish' }, 3: { name: 'Tadbirkorlik asoslari' }, 4: { name: "Tadqiqot usullari va ko'nikmalari" } };
 let stage = 1, QS = [], BY = new Map();
 const LABELS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,8 +11,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-const STAGE_IDS = [1, 2, 3];
-const KEYS = { 1: 'quiz_stage1_progress', 2: 'quiz_stage2_progress', 3: 'quiz_stage3_progress' };
+const STAGE_IDS = [1, 2, 3, 4];
+const KEYS = { 1: 'quiz_stage1_progress', 2: 'quiz_stage2_progress', 3: 'quiz_stage3_progress', 4: 'quiz_stage4_progress' };
 const LEGACY = 'dmq-state-v1'; // eski (faqat 1-bosqich) kalit: bir marta ko'chiriladi, o'chirilmaydi
 function loadStage(n) {
   const ids = new Set((DATA[n] || []).map(q => q.id));
@@ -410,7 +410,7 @@ window.addEventListener('beforeunload', e => { if (view === 'quiz' && S.session 
 document.addEventListener('visibilitychange', () => { if (document.hidden && view === 'quiz' && S.session) sync(); });
 
 paintTools();
-if (!STAGE_IDS.every(n => DATA[n] && DATA[n].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1-questions.js, stage2-questions.js, stage3-questions.js).";
+if (!STAGE_IDS.every(n => DATA[n] && DATA[n].length)) app.textContent = "Savollar bazasi yuklanmadi (stage1-questions.js … stage4-questions.js).";
 else stages();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
